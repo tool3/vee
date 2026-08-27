@@ -1,0 +1,60 @@
+@use 'tokens' as t;
+// Self-hosted: the page must never make a network request, and a webfont CDN
+// is a network request. Weight and width both come from one variable file.
+@use '@fontsource-variable/archivo/wdth.css';
+
+:root { @include t.light-vars; }
+
+// The media query covers the OS setting; the data-theme scope covers the
+// in-app toggle and must win in both directions.
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) { @include t.dark-vars; }
+}
+:root[data-theme='dark'] { @include t.dark-vars; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font-family: t.$sans;
+  font-size: 15px;
+  line-height: 1.5;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: t.$radius-sm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,182 @@
+@use '../styles/tokens' as t;
+@use '../styles/mixins' as m;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-4;
+}
+
+.lede,
+.done {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.applied {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-2;
+}
+
+.appliedRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$step-2 t.$step-3;
+  padding: t.$step-3;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--good);
+  border-radius: t.$radius;
+  background: var(--surface-2);
+}
+
+.appliedBody {
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.appliedMeta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.appliedActions {
+  display: flex;
+  gap: t.$step-1;
+}
+
+.scroll { @include m.scroll-x; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--grid);
+    vertical-align: middle;
+  }
+
+  thead th {
+    @include m.label;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td,
+  tbody tr:last-child th { border-bottom: none; }
+}
+
+.num {
+  @include m.tabular;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.merchant { font-weight: 600; }
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover { text-decoration: underline; }
+}
+
+.also,
+.lookup { color: var(--text-secondary); }
+
+.muted { color: var(--text-muted); }
+
+.code {
+  font-family: t.$mono;
+  font-size: 12px;
+  background: var(--surface-3);
+  border-radius: t.$radius-sm;
+  padding: 1px 5px;
+}
+
+.select {
+  @include m.control;
+  min-width: 150px;
+}
+
+.details {
+  border: 1px solid var(--border);
+  border-radius: t.$radius;
+  background: var(--surface-2);
+}
+
+.summary {
+  @include m.label;
+  cursor: pointer;
+  padding: t.$step-3;
+  list-style: none;
+
+  &::marker { content: ''; }
+  &::before { content: '▸ '; color: var(--text-muted); }
+}
+
+.details[open] .summary::before { content: '▾ '; }
+
+.lookupPanel {
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-3;
+  padding: 0 t.$step-3 t.$step-3;
+}
+
+.privacy {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.queryList {
+  margin: 0;
+  padding: 0 0 0 t.$step-4;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.confirmRow {
+  display: flex;
+  align-items: flex-start;
+  gap: t.$step-2;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$step-2;
+}
+
+.logCaption {
+  @include m.label;
+  text-align: left;
+  padding-bottom: t.$step-2;
+}

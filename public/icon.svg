@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Vee</title>
+  <desc>One stroke, folded. A single path with a rounded join, so the fold is
+  exactly symmetric; the two tones come from a gradient across it rather than
+  from two overlapping shapes. Arms are symmetric about x=16 and the round caps
+  put the drawn extents at 4.65-27.35 by 5.69-26.10, so the mark is optically
+  centred rather than centred on its control points.</desc>
+  <defs>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#2f4b7c" />
+      <stop offset="1" stop-color="#438675" />
+    </linearGradient>
+    <linearGradient id="foldDark" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#5c81c4" />
+      <stop offset="1" stop-color="#67b7a1" />
+    </linearGradient>
+  </defs>
+  <style>
+    .v { stroke: url(#fold) }
+    @media (prefers-color-scheme: dark) { .v { stroke: url(#foldDark) } }
+  </style>
+  <path class="v" d="M6.6 8.6 L16 22.6 L25.4 8.6"
+        fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

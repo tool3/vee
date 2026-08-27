@@ -1,0 +1,424 @@
+@use 'styles/tokens' as t;
+@use 'styles/mixins' as m;
+
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: t.$step-5 t.$step-4 t.$step-8;
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-5;
+
+  @media (min-width: 900px) { padding: t.$step-6 t.$step-6 t.$step-8; }
+}
+
+/* ------------------------------------------------------------- header --- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$step-4;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: t.$step-2;
+}
+
+.mark { width: 26px; height: 26px; flex: none; }
+
+.markArm {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: t.$step-2;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.wordmarkFull {
+  @include m.label;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+
+  @media (max-width: 860px) { display: none; }
+}
+
+.headerTools {
+  display: flex;
+  align-items: center;
+  gap: t.$step-2;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------- month picker --- */
+.monthPicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-3);
+  border-radius: 999px;
+
+  @media (max-width: 720px) { order: 3; width: 100%; justify-content: center; }
+}
+
+.monthArrow {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+
+  &:hover:not(:disabled) { background: var(--surface-1); color: var(--text-primary); }
+  &:disabled { opacity: 0.32; cursor: not-allowed; }
+}
+
+.monthLabel {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 148px;
+  padding: 0 t.$step-2;
+}
+
+// The native select sits invisibly on top so the whole control is a menu,
+// while the visible text keeps the type treatment.
+.monthSelect {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.monthText {
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------- hero --- */
+.hero {
+  @include m.card;
+  border-radius: t.$radius-xl;
+  box-shadow: var(--shadow);
+  padding: t.$step-6 t.$step-5 t.$step-5;
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-5;
+
+  @media (min-width: 900px) { padding: t.$step-7 t.$step-7 t.$step-6; }
+}
+
+.heroKicker {
+  @include m.label;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$step-2;
+}
+
+.heroKickerDot { opacity: 0.5; }
+
+.heroLine {
+  font-size: clamp(26px, 4.6vw, 40px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+  color: var(--text-secondary);
+  margin-top: -6px;
+}
+
+.money,
+.moneyGood,
+.moneyBad {
+  font-variation-settings: 'wdth' 92;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.money { color: var(--text-primary); }
+.moneyGood { color: var(--good); }
+.moneyBad { color: var(--critical); }
+
+.paidWithSlot,
+.runwaySlot {
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-2;
+  padding-top: t.$step-4;
+  border-top: 1px solid var(--grid);
+}
+
+.paidWithLabel,
+.slotLabel {
+  @include m.label;
+  color: var(--text-muted);
+}
+
+.heroFigures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: t.$step-4;
+  margin: 0;
+  padding-top: t.$step-4;
+  border-top: 1px solid var(--grid);
+}
+
+.figure { display: flex; flex-direction: column; gap: 5px; }
+
+.figureLabel { @include m.label; color: var(--text-muted); }
+
+.figureValue {
+  @include t.figure;
+  font-size: 28px;
+  margin: 0;
+}
+
+.figureNote {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.good { color: var(--good); }
+.bad { color: var(--critical); }
+
+/* -------------------------------------------------------------- nudge --- */
+.nudge {
+  @include m.card;
+  appearance: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: t.$step-3;
+  padding: t.$step-4 t.$step-5;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: border-color 160ms ease, transform 160ms ease;
+
+  strong { color: var(--text-primary); font-weight: 650; }
+
+  &:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+}
+
+.nudgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex: none;
+}
+
+.nudgeGo { margin-left: auto; color: var(--text-muted); font-size: 16px; }
+
+/* --------------------------------------------------------------- grid --- */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: t.$step-4;
+  align-items: stretch;
+
+  > * { display: flex; flex-direction: column; }
+}
+
+.biggest {
+  margin-top: t.$step-5;
+  padding-top: t.$step-4;
+  border-top: 1px solid var(--grid);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+
+  strong { color: var(--text-primary); font-weight: 650; }
+}
+
+/* --------------------------------------------------------------- audit --- */
+.audit {
+  @include m.card;
+  overflow: hidden;
+}
+
+.auditSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: t.$step-3;
+  padding: t.$step-4 t.$step-5;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  list-style: none;
+
+  &::marker { content: ''; }
+  &::before { content: '▸'; color: var(--text-muted); font-weight: 400; }
+  &:hover { background: var(--surface-2); }
+}
+
+.audit[open] .auditSummary {
+  border-bottom: 1px solid var(--border);
+
+  &::before { content: '▾'; }
+}
+
+.auditHint {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.auditBody { padding: t.$step-5; }
+
+/* --------------------------------------------------------------- flash --- */
+.flash {
+  @include m.card;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$step-2 t.$step-4;
+  border-left: 3px solid var(--good);
+  padding: t.$step-3 t.$step-4;
+  font-size: 13px;
+  color: var(--text-secondary);
+
+  strong { color: var(--text-primary); }
+
+  code {
+    font-family: t.$mono;
+    font-size: 12px;
+    background: var(--surface-3);
+    padding: 1px 5px;
+    border-radius: t.$radius-sm;
+  }
+}
+
+.flashActions { display: flex; gap: t.$step-1; }
+
+.dropzoneSlot { margin-top: t.$step-4; }
+
+/* ------------------------------------------------------------ welcome --- */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  gap: t.$step-5;
+  padding: t.$step-6 0 0;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.welcomeTitle {
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.welcomeLede {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: t.$step-5;
+  padding-top: t.$step-3;
+}
+
+.step { display: flex; flex-direction: column; gap: t.$step-2; align-items: flex-start; }
+
+.stepNum {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.stepTitle { font-weight: 650; font-size: 14px; }
+
+.stepBody {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+
+  code {
+    font-family: t.$mono;
+    font-size: 11.5px;
+    background: var(--surface-3);
+    padding: 1px 5px;
+    border-radius: t.$radius-sm;
+  }
+}
+
+.privacyFold {
+  @include m.card;
+  margin-top: t.$step-3;
+}
+
+.privacySummary {
+  padding: t.$step-4 t.$step-5;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  list-style: none;
+
+  &::marker { content: ''; }
+  &::before { content: '▸ '; color: var(--text-muted); font-weight: 400; }
+}
+
+.privacyFold[open] .privacySummary::before { content: '▾ '; }
+
+.privacyBody {
+  padding: 0 t.$step-5 t.$step-5;
+  border-top: 1px solid var(--border);
+  padding-top: t.$step-4;
+}
+
+/* -------------------------------------------------------------- footer --- */
+.footer {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: t.$step-5;
+  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0 auto;
+}

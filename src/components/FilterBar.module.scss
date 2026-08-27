@@ -1,0 +1,25 @@
+@use '../styles/tokens' as t;
+@use '../styles/mixins' as m;
+
+// One filter row above everything it scopes - never per-chart filters.
+.bar {
+  @include m.card;
+  padding: t.$step-3 t.$step-4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: t.$step-3;
+  position: sticky;
+  top: t.$step-2;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+.group { display: flex; align-items: center; gap: t.$step-2; flex-wrap: wrap; }
+.label { @include m.label; }
+.input { @include m.control; }
+.date { @include m.control; @include m.tabular; width: 140px; }
+.search { @include m.control; min-width: 180px; flex: 1 1 180px; }
+.spacer { flex: 1 1 auto; }
+.count { font-size: 12.5px; color: var(--text-secondary); @include m.tabular; }
+.divider { width: 1px; align-self: stretch; background: var(--border); }

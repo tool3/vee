@@ -1,0 +1,189 @@
+// Design tokens.
+//
+// This is a summary of one person's month, read by that person - not a chart
+// deck read by an analyst. So: few things per screen, generous air, figures
+// large enough to be the subject rather than the caption, and colour that is
+// harmonious first and categorical second.
+//
+// The category ramp is the identity here, because the hero graphic is built
+// out of it: one bar of every dollar that came in, segmented by where it went.
+// A bright chart-library palette would make that bar look like a chart. These
+// are jewel tones on a common chroma, with deliberate lightness steps between
+// neighbours so they still separate under colour-vision deficiency.
+
+$sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+$radius-sm: 8px;
+$radius: 12px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+
+$step-1: 4px;
+$step-2: 8px;
+$step-3: 12px;
+$step-4: 16px;
+$step-5: 24px;
+$step-6: 32px;
+$step-7: 48px;
+$step-8: 64px;
+
+// Display figures: heavy, tight, slightly narrowed. Money reads as money.
+@mixin figure {
+  font-variation-settings: 'wdth' 92;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@mixin light-vars {
+  color-scheme: light;
+
+  --surface-1: #ffffff;
+  --surface-2: #f7f6f4;
+  --surface-3: #efeeea;
+  --page: #f2f1ee;
+  --band: #faf9f8;
+
+  --text-primary: #16150f;
+  --text-secondary: #5c594f;
+  --text-muted: #6f6c62;
+
+  --grid: #e6e4de;
+  --axis: #cbc8bf;
+  --border: rgba(22, 21, 15, 0.09);
+  --border-strong: rgba(22, 21, 15, 0.2);
+
+  --accent: #1f4b8f;
+  --accent-soft: #e6ecf6;
+  // Foreground for anything painted WITH the accent or the alert colour.
+  // White fails on the light-on-dark side of a theme, so it is a token.
+  --on-accent: #ffffff;
+  --on-alert: #ffffff;
+
+  // Category ramp. Neighbours differ in LIGHTNESS as well as hue, because the
+  // hero bar sets them touching and two colours of the same lightness read as
+  // one block - to anyone, and especially to a red-green colour-blind reader.
+  // tests/contrast.test.ts holds that separation to account.
+  --cat-1: #2f4b7c; // deep blue
+  --cat-2: #c9713f; // burnt orange
+  --cat-3: #438675; // teal
+  --cat-4: #8c5474; // plum
+  --cat-5: #ab8124; // gold
+  --cat-6: #667f3c; // olive
+  --cat-7: #695ea0; // violet
+  --cat-8: #bd594e; // brick
+  --cat-9: #468da6; // steel
+  --cat-10: #7a5c3c; // umber
+  --cat-rest: #b6b2a8;
+
+  // Account identity. Kept from the validated categorical palette: worst
+  // adjacent CVD dE 9.2, normal-vision dE 24.0. Distinguishability is the
+  // whole job, so mood is not a reason to retune it.
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --de-emphasis: #cbc8bf;
+
+  --seq-100: #e2e9f3;
+  --seq-250: #b3c4de;
+  --seq-400: #6d8cbd;
+  --seq-450: #4a6ea6;
+  --seq-550: #2f4b7c;
+  --seq-700: #1b2d4c;
+
+  // Calendar steps carry their own foreground, because which end of the ramp
+  // is dark flips between themes and a hardcoded white breaks half of them.
+  --cal-1-bg: #e2e9f3; --cal-1-fg: #33404f;
+  --cal-2-bg: #b3c4de; --cal-2-fg: #23303f;
+  --cal-3-bg: #6d8cbd; --cal-3-fg: #16150f;
+  --cal-4-bg: #3f6296; --cal-4-fg: #ffffff;
+  --cal-5-bg: #22395e; --cal-5-fg: #ffffff;
+
+  --good: #2d7958;
+  --good-soft: #e2f0e9;
+  --warning: #8e6317;
+  --warning-soft: #f8eed8;
+  --serious: #a75629;
+  --critical: #b03a2e;
+  --critical-soft: #f8e6e3;
+  --delta-good: #2d7958;
+
+  --shadow-sm: 0 1px 2px rgba(22, 21, 15, 0.05);
+  --shadow: 0 1px 2px rgba(22, 21, 15, 0.04), 0 12px 28px -12px rgba(22, 21, 15, 0.14);
+  --shadow-lg: 0 2px 4px rgba(22, 21, 15, 0.04), 0 24px 56px -20px rgba(22, 21, 15, 0.2);
+}
+
+@mixin dark-vars {
+  color-scheme: dark;
+
+  --surface-1: #191917;
+  --surface-2: #201f1d;
+  --surface-3: #2a2926;
+  --page: #100f0e;
+  --band: #1c1c19;
+
+  --text-primary: #f7f6f2;
+  --text-secondary: #b0ada3;
+  --text-muted: #929088;
+
+  --grid: #2c2b27;
+  --axis: #3d3b36;
+  --border: rgba(247, 246, 242, 0.11);
+  --border-strong: rgba(247, 246, 242, 0.26);
+
+  --accent: #8fb0e8;
+  --accent-soft: #1c2740;
+  --on-accent: #100f0e;
+  --on-alert: #100f0e;
+
+  --cat-1: #5c81c4;
+  --cat-2: #e08a55;
+  --cat-3: #67b7a1;
+  --cat-4: #b0718f;
+  --cat-5: #e6bd5c;
+  --cat-6: #8aa956;
+  --cat-7: #9186c9;
+  --cat-8: #ca6457;
+  --cat-9: #5a9cb5;
+  --cat-10: #bd9a5d;
+  --cat-rest: #55534c;
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --de-emphasis: #4b4943;
+
+  --seq-100: #1b2d4c;
+  --seq-250: #2a4570;
+  --seq-400: #416ba8;
+  --seq-450: #5c81c4;
+  --seq-550: #86a5da;
+  --seq-700: #bccbe8;
+
+  --cal-1-bg: #1e3252; --cal-1-fg: #94a8c4;
+  --cal-2-bg: #2c4a75; --cal-2-fg: #cfdcee;
+  --cal-3-bg: #416ba8; --cal-3-fg: #ffffff;
+  --cal-4-bg: #6d94ce; --cal-4-fg: #10192a;
+  --cal-5-bg: #a8c2e6; --cal-5-fg: #10192a;
+
+  --good: #58b98d;
+  --good-soft: #17301f;
+  --warning: #d9a441;
+  --warning-soft: #322611;
+  --serious: #e0885a;
+  --critical: #e0705f;
+  --critical-soft: #351b18;
+  --delta-good: #58b98d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 56px -20px rgba(0, 0, 0, 0.7);
+}

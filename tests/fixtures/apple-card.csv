@@ -1,0 +1,13 @@
+Transaction Date,Clearing Date,Description,Merchant,Category,Type,Purchased By,Amount (USD)
+07/02/2026,07/03/2026,BLUE BOTTLE COFFEE,Blue Bottle Coffee,Restaurants,Purchase,Tal H.,7.25
+07/04/2026,07/05/2026,APPLE.COM/BILL,Apple,Software & Services,Purchase,Tal H.,32.99
+07/06/2026,07/07/2026,SWEETGREEN,Sweetgreen,Restaurants,Purchase,Tal H.,16.40
+07/08/2026,07/09/2026,MTA*NYCT PAYGO,MTA,Transportation,Purchase,Tal H.,34.00
+07/10/2026,07/11/2026,WHOLE FOODS MARKET,Whole Foods Market,Grocery,Purchase,Tal H.,112.87
+07/13/2026,07/14/2026,ACME PAYMENT,Payment,Other,Payment,Tal H.,-512.66
+07/15/2026,07/16/2026,UBER TRIP,Uber,Transportation,Purchase,Tal H.,19.80
+07/18/2026,07/19/2026,SPOTIFY USA,Spotify,Software & Services,Purchase,Tal H.,11.99
+07/20/2026,07/21/2026,AIRBNB HMXYZ123,Airbnb,Travel,Purchase,Tal H.,640.00
+07/23/2026,07/24/2026,SEPHORA #1120,Sephora,Shopping,Purchase,Tal H.,74.50
+07/25/2026,07/26/2026,ZARA USA,Zara,Shopping,Refund,Tal H.,-45.00
+07/29/2026,07/30/2026,DUANE READE 14022,Duane Reade,Health,Purchase,Tal H.,23.15

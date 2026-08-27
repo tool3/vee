@@ -1,0 +1,284 @@
+@use '../styles/tokens' as t;
+@use '../styles/mixins' as m;
+
+.wrap { position: relative; }
+
+// Below this the axis labels collapse into each other; scroll the chart in its
+// own box rather than shrink it past reading size.
+.plot {
+  @include m.scroll-x;
+  position: relative;
+}
+
+.svg { display: block; width: 100%; min-width: 460px; height: auto; overflow: visible; }
+
+.grid { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+.axis { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+
+.tick {
+  fill: var(--text-muted);
+  font-size: 11px;
+  @include m.tabular;
+}
+
+.markLabel {
+  fill: var(--text-secondary);
+  font-size: 11.5px;
+  @include m.tabular;
+}
+
+.markLabelStrong { fill: var(--text-primary); font-weight: 600; }
+
+// Category bars are CSS, not SVG: a fixed viewBox scaled to the container
+// stretches its own text horizontally, and there is no geometry here that
+// needs a coordinate system.
+.bars { display: flex; flex-direction: column; }
+
+.barHead,
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(88px, 148px) minmax(60px, 1fr) 46px minmax(72px, 92px);
+  align-items: center;
+  gap: t.$step-3;
+  text-align: left;
+}
+
+.barHead {
+  @include m.label;
+  padding-bottom: t.$step-2;
+  border-bottom: 1px solid var(--grid);
+  margin-bottom: 2px;
+}
+
+.barRow {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: t.$radius-sm;
+  padding: 6px t.$step-2;
+  margin: 0 (-1 * t.$step-2);
+  font: inherit;
+  color: inherit;
+  width: auto;
+}
+
+.barRowClickable {
+  cursor: pointer;
+  &:hover { background: var(--surface-3); }
+}
+
+.barName {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barTrack {
+  display: block;
+  height: 18px; // <= 24px: never fill the row
+  min-width: 40px;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--series-1); // ONE series -> ONE colour for every bar
+  border-radius: 0 4px 4px 0; // rounded data-end, square at the baseline
+}
+
+.barShare { color: var(--text-secondary); font-size: 11.5px; }
+.barValue { color: var(--text-primary); font-weight: 600; font-size: 12.5px; }
+
+.tableScroll { @include m.scroll-x; }
+
+.hit { fill: transparent; cursor: pointer; }
+.hitRow:hover .hitBg, .hitRow:focus-visible .hitBg { fill: var(--surface-3); }
+.hitBg { fill: transparent; }
+
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.marker { stroke: var(--surface-1); stroke-width: 2; }
+.crosshair { stroke: var(--axis); stroke-width: 1; stroke-dasharray: none; }
+
+// Emphasis for the month currently scoped by the filter row.
+.activeRule { stroke: var(--seq-450); stroke-width: 1; opacity: 0.55; }
+
+.activeTag {
+  fill: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.stack { display: flex; width: 100%; gap: 2px; height: 22px; }
+
+.stackSeg {
+  border-radius: 2px;
+  min-width: 3px;
+  position: relative;
+
+  &:first-child { border-radius: t.$radius-sm 2px 2px t.$radius-sm; }
+  &:last-child { border-radius: 2px t.$radius-sm t.$radius-sm 2px; }
+}
+
+.stackTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: t.$step-4;
+  font-size: 13px;
+}
+
+.stackTable th {
+  text-align: left;
+  @include m.label;
+  padding: 0 t.$step-3 t.$step-2 0;
+  border-bottom: 1px solid var(--grid);
+}
+
+.stackTable td {
+  padding: 7px t.$step-3 7px 0;
+  border-bottom: 1px solid var(--grid);
+  @include m.tabular;
+}
+
+.stackTable td:first-child, .stackTable th:first-child { @include m.tabular; font-variant-numeric: normal; }
+.num { text-align: right; @include m.tabular; }
+
+.nameCell { display: inline-flex; align-items: center; gap: t.$step-2; font-variant-numeric: normal; }
+
+.meterTrack {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--seq-100);
+  overflow: hidden;
+  position: relative;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.meterScale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  @include m.tabular;
+}
+
+.tableView { @include m.scroll-x; }
+
+/* --- Donut ------------------------------------------------------------- */
+.donutWrap {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+  gap: t.$step-5;
+  align-items: center;
+
+  @media (max-width: 620px) { grid-template-columns: 1fr; }
+}
+
+.donutFig { display: grid; place-items: center; }
+.donutSvg { width: 100%; max-width: 220px; height: auto; }
+
+.donutTotal {
+  fill: var(--text-primary);
+  font-size: 26px;
+  font-weight: 680;
+  font-variant-numeric: proportional-nums;
+}
+
+.donutCaption { fill: var(--text-secondary); font-size: 10px; }
+
+.donutLegend { list-style: none; margin: 0; padding: 0; }
+
+.donutLegendItem {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: t.$step-2;
+  padding: 6px 4px;
+  border-radius: t.$radius-sm;
+  font-size: 13px;
+
+  &:hover { background: var(--surface-3); }
+  & + & { border-top: 1px solid var(--grid); }
+}
+
+.donutSwatch { width: 10px; height: 10px; border-radius: 3px; }
+.donutLegendName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.donutLegendPct { text-align: right; color: var(--text-secondary); font-size: 11.5px; @include m.tabular; }
+.donutLegendValue { text-align: right; font-weight: 600; @include m.tabular; }
+
+/* --- Compare ----------------------------------------------------------- */
+.compareHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: t.$step-3;
+  flex-wrap: wrap;
+  margin-bottom: t.$step-3;
+}
+
+.compareSummary { font-size: 12.5px; color: var(--text-secondary); @include m.tabular; }
+
+.compareRows { display: flex; flex-direction: column; }
+
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(84px, 132px) minmax(80px, 1fr) minmax(64px, 76px) minmax(96px, 128px);
+  align-items: center;
+  gap: t.$step-3;
+  padding: 5px 0;
+}
+
+.compareName {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compareTrack { position: relative; height: 16px; display: block; }
+
+.compareAxis {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--axis);
+}
+
+.compareFillUp,
+.compareFillDown {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+}
+
+.compareFillUp {
+  background: var(--series-2);
+  border-radius: 0 4px 4px 0;
+  margin-left: 1px;
+}
+
+.compareFillDown {
+  background: var(--series-1);
+  border-radius: 4px 0 0 4px;
+  margin-right: 1px;
+}
+
+.compareDelta { text-align: right; font-weight: 600; font-size: 12.5px; @include m.tabular; }
+.deltaUp { color: var(--text-primary); }
+.deltaDown { color: var(--text-primary); }
+
+.compareThen {
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  @include m.tabular;
+  white-space: nowrap;
+}

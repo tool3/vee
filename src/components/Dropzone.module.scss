@@ -1,0 +1,32 @@
+@use '../styles/tokens' as t;
+@use '../styles/mixins' as m;
+
+.zone {
+  @include m.card;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: var(--border-strong);
+  padding: t.$step-7 t.$step-5;
+  text-align: center;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+  display: block;
+  width: 100%;
+
+  &:hover { background: var(--surface-2); }
+}
+
+.active {
+  border-color: var(--series-1);
+  background: color-mix(in srgb, var(--series-1) 6%, var(--surface-1));
+}
+
+.title { font-size: 16px; font-weight: 650; margin-bottom: t.$step-2; }
+.hint { font-size: 13px; color: var(--text-secondary); max-width: 46ch; margin: 0 auto; }
+.formats {
+  margin-top: t.$step-3;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.input { display: none; }
+.busy { color: var(--series-1); font-weight: 600; }
