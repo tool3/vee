@@ -19,6 +19,9 @@
     .v { stroke: url(#fold) }
     @media (prefers-color-scheme: dark) { .v { stroke: url(#foldDark) } }
   </style>
-  <path class="v" d="M6.6 8.6 L16 22.6 L25.4 8.6"
+  <!-- The stroke is set twice on purpose: the attribute is the fallback for
+       anywhere that strips <style> (GitHub's markdown sanitiser, for one), and
+       the class takes over where CSS is allowed so dark mode can swap it. -->
+  <path class="v" d="M6.6 8.6 L16 22.6 L25.4 8.6" stroke="url(#fold)"
         fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
