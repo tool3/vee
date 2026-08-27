@@ -146,11 +146,13 @@ public URL, even for a site that stores nothing.
 
 ## Getting your statements
 
-| Account | Where |
-|---|---|
-| **BoA checking or card** | Sign in → the account → **Download** above the transaction list → *Microsoft Excel format (.csv)* |
-| **Apple Card** | iPhone → Wallet → Apple Card → **Card Balance** → tap a month under *Statements* → **Export Transactions** |
-| **Anyone else** | Chase, Amex, Citi, Discover and Capital One all export CSV from their transaction lists. Vee matches the columns by name. |
+**Any bank, any card.** Vee matches columns by name rather than by institution, so it
+reads exports it has never seen before.
+
+- **Checking:** sign in → open the account → find **Download** or **Export** near the
+  transaction list → choose **CSV**.
+- **Credit card:** the same, from the card's page. On a card that lives in an app,
+  look under the monthly statement for **Export Transactions**.
 
 Monthly **PDF** statements work too. Prefer the CSV where you have the choice — a PDF is
 a layout rather than data, so reading one is approximate. Vee marks every PDF-derived row

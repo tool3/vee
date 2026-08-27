@@ -20,7 +20,7 @@ the same dollar twice.**
 - A **transfer** to savings is not spending. Also excluded.
 - A **refund** reduces the category it came from rather than counting as income.
 - Every parser normalises amounts so **positive always means money left you**, whatever
-  sign convention the institution used. BoA prints purchases negative; Apple prints them
+  sign convention the institution used. Some banks print purchases negative, some
   positive. This is the single invariant the whole app rests on.
 - Re-importing an overlapping statement period is a no-op, and so is importing the
   **PDF and the CSV of the same statement**. See *Counting each transaction once* below.
@@ -243,7 +243,8 @@ src/
   lib/                  money, date and hashing primitives
   parsers/
     table.ts            CSV -> rectangular table, header discovery under a preamble
-    rowParsers.ts       BoA checking, BoA card, Apple Card, named-columns, generic
+    rowParsers.ts       one parser per export SHAPE, not per bank, plus a generic
+                        column-matcher and a last-resort guesser
     dedupe.ts           per-file occurrence ids, cross-file near-duplicate matching
     pdf.ts              pdfjs text extraction + per-institution line shapes
     sheet.ts            xlsx via SheetJS (dynamically imported)
@@ -269,7 +270,7 @@ tests/
   pattern.test.ts       deriving a chain rule from one branch
   summary.test.ts       the month summary, and what counts as recurring
   coverage.test.ts      what the dictionary places, and what it must not swallow
-  fixtures/             BoA / Apple / Chase CSVs and two generated PDF statements
+  fixtures/             CSVs in each supported export shape, and two PDF statements
 scripts/verify.mjs      browser-level end-to-end assertions
 ```
 

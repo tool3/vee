@@ -54,7 +54,7 @@ describe('Bank of America checking CSV', () => {
   const r = load('boa-checking.csv')
 
   it('finds the header under the summary preamble', () => {
-    expect(r.format).toContain('checking')
+    expect(r.format.toLowerCase()).toContain('checking')
     expect(r.txns.length).toBe(15)
   })
 
@@ -116,6 +116,33 @@ describe('Bank of America credit card CSV', () => {
 
   it('categorises the gym as a subscription', () => {
     expect(r.txns.find((t) => t.description.includes('EQUINOX'))!.category).toBe('Subscriptions')
+  })
+})
+
+describe('what an account gets called', () => {
+  const parse = (name: string, body: string): ParseResult =>
+    classifyResult(parseTable(parseCSV(body, name)), BUILTIN_RULES)
+
+  const CHECKING = [
+    'Date,Description,Amount,Running Bal.',
+    '08/02/2026,"CHECKCARD 0801 TRADER JOES",-64.12,"3,137.32"',
+  ].join('\n')
+
+  it('says only what it knows when the file name gives nothing away', () => {
+    // This layout is not unique to one bank, so naming one would be a guess
+    // dressed up as a fact.
+    expect(parse('statement.csv', CHECKING).accounts[0]!.label).toBe('Checking')
+  })
+
+  it('names the bank when the file name does', () => {
+    expect(parse('boa-checking-aug.csv', CHECKING).accounts[0]!.label)
+      .toBe('Bank of America Checking')
+    expect(parse('chase 2026-08.csv', CHECKING).accounts[0]!.label)
+      .toBe('Chase Checking')
+  })
+
+  it('describes the shape it matched rather than a brand', () => {
+    expect(parse('statement.csv', CHECKING).format).toBe('Checking or savings (running balance)')
   })
 })
 

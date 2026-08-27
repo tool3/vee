@@ -52,7 +52,9 @@ function makeTxn(args: {
 }
 
 // ---------------------------------------------------------------------------
-// Bank of America - checking / savings CSV export
+// Checking / savings export with a running-balance column. Bank of America
+// prints this shape and so do several others, which is why the label people
+// see comes from the filename rather than from the layout.
 //
 //   Description,,Summary Amt.
 //   Beginning balance as of 08/01/2026,,"3,201.44"
@@ -65,7 +67,7 @@ function makeTxn(args: {
 // ---------------------------------------------------------------------------
 export const bofaDepositCsv: RowParser = {
   id: 'boa-deposit',
-  label: 'Bank of America — checking/savings',
+  label: 'Checking or savings (running balance)',
   detect: (t) => {
     const h = findHeaderRow(t.rows, ['Date', 'Description', 'Amount', 'Running Bal'])
     return h !== null
@@ -73,11 +75,15 @@ export const bofaDepositCsv: RowParser = {
   parse: (t) => {
     const warnings: ParseWarning[] = []
     const h = findHeaderRow(t.rows, ['Date', 'Description', 'Amount', 'Running Bal'])!
+    // The id is a stable internal key, not a claim about the bank: the PDF
+    // reader uses the same one so a statement imported both ways lands on one
+    // account. The LABEL is what people see, so it only says what we know.
+    const institution = institutionFromName(t.sourceFile)
     const account: Account = {
       id: 'boa-deposit',
-      institution: 'Bank of America',
+      institution: institution || 'Unknown',
       kind: 'checking',
-      label: 'BoA Checking',
+      label: institution ? `${institution} Checking` : 'Checking',
     }
 
     const txns: Omit<Txn, 'category' | 'categorySource' | 'flow'>[] = []
@@ -144,23 +150,24 @@ function scrapeSummary(rows: string[][], before: number): { debits: number | nul
 }
 
 // ---------------------------------------------------------------------------
-// Bank of America - credit card CSV export
+// Credit card export keyed on Posted Date / Payee.
 //   Posted Date,Reference Number,Payee,Address,Amount
 // Purchases are NEGATIVE here too.
 // ---------------------------------------------------------------------------
 export const bofaCreditCsv: RowParser = {
   id: 'boa-credit',
-  label: 'Bank of America — credit card',
+  label: 'Credit card (posted date and payee)',
   detect: (t) => findHeaderRow(t.rows, ['Posted Date', 'Payee', 'Amount']) !== null,
   parse: (t) => {
     const warnings: ParseWarning[] = []
     const h = findHeaderRow(t.rows, ['Posted Date', 'Payee', 'Amount'])!
     const ref = findHeaderRow(t.rows, ['Reference Number'])
+    const institution = institutionFromName(t.sourceFile)
     const account: Account = {
       id: 'boa-credit',
-      institution: 'Bank of America',
+      institution: institution || 'Unknown',
       kind: 'credit',
-      label: 'BoA Credit Card',
+      label: institution ? `${institution} Card` : 'Credit Card',
     }
 
     const txns: Omit<Txn, 'category' | 'categorySource' | 'flow'>[] = []
@@ -198,24 +205,26 @@ export const bofaCreditCsv: RowParser = {
 }
 
 // ---------------------------------------------------------------------------
-// Apple Card - "Export Transactions" CSV from Wallet
+// Credit card export that carries its own Merchant, Category and Type columns
+// - the shape Apple Card's "Export Transactions" produces.
 //   Transaction Date,Clearing Date,Description,Merchant,Category,Type,
 //   Purchased By,Amount (USD)
 // Purchases are POSITIVE here; payments and refunds are negative.
 // ---------------------------------------------------------------------------
 export const appleCardCsv: RowParser = {
   id: 'apple-card',
-  label: 'Apple Card',
+  label: 'Credit card (merchant and type columns)',
   detect: (t) => findHeaderRow(t.rows, ['Transaction Date', 'Merchant', 'Amount']) !== null,
   parse: (t) => {
     const warnings: ParseWarning[] = []
     const h = findHeaderRow(t.rows, ['Transaction Date', 'Merchant', 'Amount'])!
     const extra = findHeaderRow(t.rows, ['Clearing Date', 'Description', 'Category', 'Type'])
+    const institution = institutionFromName(t.sourceFile)
     const account: Account = {
       id: 'apple-card',
-      institution: 'Apple Card',
+      institution: institution || 'Unknown',
       kind: 'credit',
-      label: 'Apple Card',
+      label: institution ? `${institution}` : 'Credit Card',
     }
 
     const txns: Omit<Txn, 'category' | 'categorySource' | 'flow'>[] = []
@@ -354,6 +363,8 @@ function findNamedLayout(t: Table): NamedLayout | null {
 function institutionFromName(fileName: string): string {
   const n = fileName.toLowerCase()
   const known: [RegExp, string][] = [
+    [/bank.?of.?america|bofa|\bboa\b/, 'Bank of America'],
+    [/apple.?card|applecard/, 'Apple Card'],
     [/chase/, 'Chase'],
     [/amex|american.?express/, 'American Express'],
     [/capital.?one|capone/, 'Capital One'],

@@ -91,6 +91,16 @@ const openAudit = async () => {
 
 await page.goto(`http://localhost:${PORT}/`)
 
+// --- the app introduces itself --------------------------------------------
+// A refactor once ate the wordmark's text node and left the tagline behind,
+// which no other check would have noticed.
+const brand = await page.locator('[class*=wordmark]').first().innerText()
+check('the app says its name', /vee/i.test(brand), brand.replace(/\n/g, ' · '))
+
+const intro = await page.locator('[class*=welcome]').first().innerText()
+check('the welcome does not tie itself to one bank',
+  !/bank of america|apple card|\bboa\b/i.test(intro), 'no institution named')
+
 // --- the base case: one checking statement and one card statement ---------
 console.log('\n--- one checking statement plus one card statement ---')
 await page.setInputFiles('input[type=file]', [
@@ -322,7 +332,10 @@ for (const t of ['Summary', 'Spending', 'Setup']) {
   await goTab(t)
   heights[t] = await page.evaluate(() => document.documentElement.scrollHeight)
 }
-check('no tab is an endless scroll', Math.max(...Object.values(heights)) < 8000,
+// Spending is the deliberate drill-down: six cards plus a 60-row table, so a
+// few thousand pixels are inherent. The bound is here to catch a tab growing
+// without limit, not to hold any page to an exact height.
+check('no tab grows without limit', Math.max(...Object.values(heights)) < 12000,
   Object.entries(heights).map(([k, v]) => `${k}:${v}`).join(' '))
 
 await goTab('Summary')

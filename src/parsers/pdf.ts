@@ -117,7 +117,7 @@ interface PdfShape {
 
 const appleCardPdf: PdfShape = {
   id: 'apple-card-pdf',
-  label: 'Apple Card statement (PDF)',
+  label: 'Credit card statement (PDF)',
   institution: 'Apple Card',
   kind: 'credit',
   accountId: 'apple-card',
@@ -146,7 +146,7 @@ const appleCardPdf: PdfShape = {
 
 const bofaCreditPdf: PdfShape = {
   id: 'boa-credit-pdf',
-  label: 'Bank of America credit card statement (PDF)',
+  label: 'Credit card statement (PDF)',
   institution: 'Bank of America',
   kind: 'credit',
   accountId: 'boa-credit',
@@ -184,7 +184,7 @@ const bofaCreditPdf: PdfShape = {
 
 const bofaDepositPdf: PdfShape = {
   id: 'boa-deposit-pdf',
-  label: 'Bank of America checking statement (PDF)',
+  label: 'Checking statement (PDF)',
   institution: 'Bank of America',
   kind: 'checking',
   accountId: 'boa-deposit',
@@ -284,8 +284,11 @@ export async function parsePdf(file: File): Promise<ParseResult> {
     id: shape.accountId,
     institution: shape.institution,
     kind: shape.kind,
-    label: shape.institution === 'Apple Card' ? 'Apple Card'
-      : shape.kind === 'credit' ? 'BoA Credit Card' : 'BoA Checking',
+    // A PDF names its own issuer in the text, and detection already keyed on
+    // that - so unlike a CSV, the institution here is known rather than guessed.
+    label: shape.kind === 'credit'
+      ? `${shape.institution} Card`.replace('Apple Card Card', 'Apple Card')
+      : `${shape.institution} Checking`,
   }
 
   const txns = rows.map((r) => ({

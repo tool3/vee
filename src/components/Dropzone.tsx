@@ -42,7 +42,7 @@ export function Dropzone({
           </p>
         )}
         <div className={s.formats}>
-          Bank of America and Apple Card · CSV, XLSX or PDF · CSV is the most accurate
+          Any bank, any card · CSV, XLSX or PDF · CSV is the most accurate
         </div>
       </button>
       <input

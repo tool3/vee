@@ -482,10 +482,12 @@ const Brand = () => (
       <path className={a.markArm} d="M6.6 8.6 L16 22.6 L25.4 8.6" stroke="url(#vee-fold)" />
     </svg>
     <span className={a.wordmark}>
+      Vee
       <span className={a.wordmarkFull}>Visual Expense Explorer</span>
     </span>
   </div>
 )
+
 const Money = ({ value, tone }: { value: number; tone?: 'good' | 'critical' }) => (
   <span className={tone === 'good' ? a.moneyGood : tone === 'critical' ? a.moneyBad : a.money}>
     {fmtUSD0(value)}
@@ -595,9 +597,10 @@ function Welcome({
           Two statements in.<br />Your month, in plain English.
         </h1>
         <p className={a.welcomeLede}>
-          Drop in one checking statement and one credit card statement. You get where the
-          money went, what you had to pay versus what you chose, what you're quietly
-          subscribed to, and what changed since last month. Nothing leaves this browser.
+          Drop in one checking statement and one credit card statement — from any bank,
+          any card. You get where the money went, what you had to pay versus what you
+          chose, what you're quietly subscribed to, and what changed since last month.
+          Nothing leaves this browser.
         </p>
 
         <Dropzone onFiles={onFiles} busy={busy} />
@@ -605,26 +608,26 @@ function Welcome({
         <div className={a.steps}>
           <div className={a.step}>
             <span className={a.stepNum}>1</span>
-            <span className={a.stepTitle}>Bank of America</span>
+            <span className={a.stepTitle}>Your checking statement</span>
             <span className={a.stepBody}>
-              Sign in → pick the account → <em>Download</em> above the transaction list →
-              choose <code>Microsoft Excel format (.csv)</code>.
+              Sign in to your bank → open the account → find <em>Download</em> or{' '}
+              <em>Export</em> near the transaction list → choose <code>CSV</code>.
             </span>
           </div>
           <div className={a.step}>
             <span className={a.stepNum}>2</span>
-            <span className={a.stepTitle}>Apple Card</span>
+            <span className={a.stepTitle}>Your credit card statement</span>
             <span className={a.stepBody}>
-              iPhone → Wallet → Apple Card → <em>Card Balance</em> → tap a month under
-              Statements → <em>Export Transactions</em>.
+              Same idea from the card's page. On a card that lives in an app, look under
+              the monthly statement for <em>Export Transactions</em>.
             </span>
           </div>
           <div className={a.step}>
             <span className={a.stepNum}>3</span>
-            <span className={a.stepTitle}>Anyone else</span>
+            <span className={a.stepTitle}>Drop them both in</span>
             <span className={a.stepBody}>
-              Chase, Amex, Citi, Discover and Capital One all export CSV from their
-              transaction lists. Columns are matched by name.
+              Vee matches the columns by name rather than by bank, so it reads exports it
+              has never seen before. PDF statements work too.
             </span>
           </div>
         </div>
